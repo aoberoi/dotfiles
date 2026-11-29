@@ -54,6 +54,7 @@ applies) or edit the source file here and `chezmoi apply`.
 │   ├── run_once_before_10-install-homebrew.sh
 │   ├── run_onchange_after_20-install-packages.sh.tmpl
 │   ├── run_onchange_after_30-macos-defaults.sh
+│   ├── run_once_after_40-install-claude-code.sh
 │   └── run_onchange_after_50-install-git-hooks.sh.tmpl
 ├── .githooks/pre-commit                   secret guard; wired via core.hooksPath
 ├── .gitleaks.toml                         gitleaks ruleset used by that hook
@@ -194,6 +195,7 @@ the `before_` and `after_` groups, hence the numeric prefixes.
 | `run_once_before_10-install-homebrew.sh` | once, before | Install Homebrew. Apple-Silicon-only; installs no packages and trusts no taps. |
 | `run_onchange_after_20-install-packages.sh.tmpl` | onchange, after | `brew bundle install --no-upgrade` over the three layers. `after_` because the Brewfiles must be written first. |
 | `run_onchange_after_30-macos-defaults.sh` | onchange, after | `defaults write` settings that are hard to set in the UI. |
+| `run_once_after_40-install-claude-code.sh` | once, after | Native Claude Code installer, skipped if `~/.local/bin/claude` exists. Not a Brewfile entry: the cask lags releases and does not auto-update. |
 | `run_onchange_after_50-install-git-hooks.sh.tmpl` | onchange, after | Points this repo's `core.hooksPath` at `.githooks`. |
 
 ### `run_once_` state outlives the source directory
@@ -225,7 +227,7 @@ Two independent reasons, both real:
    abort on precisely the platform it targets, taking the whole apply with it.
 2. `killall Dock` exits non-zero when no Dock is running (SSH-only sessions).
 
-Both are harmless only because there is no `set -e`. The other three scripts *do* set it, and
+Both are harmless only because there is no `set -e`. The other scripts *do* set it, and
 should keep it — the exception is specific to this one file. It is `run_onchange_` rather than
 `run_` on purpose: `killall Dock` is disruptive and should stay rare. The consequence is that
 changing one of these settings by hand in System Settings is **not** re-asserted on the next

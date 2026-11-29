@@ -126,5 +126,7 @@ brew "swiftly"
 cask "kap"
 
 # AI
-cask "claude-code"
+# Claude Code is deliberately NOT installed via Homebrew: the cask tracks the stable
+# channel (about a week behind) and does not auto-update. The native installer puts it
+# in ~/.local/bin and updates itself. See .chezmoiscripts/run_once_after_40-install-claude-code.sh.
 brew "anomalyco/tap/opencode"

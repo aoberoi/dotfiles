@@ -67,7 +67,10 @@ Then, in order:
 3. `run_onchange_after_20-install-packages.sh.tmpl` runs `brew bundle install --no-upgrade` over the three Brewfile
    layers: base, then the role overlay, then the machine overlay.
 4. `run_onchange_after_30-macos-defaults.sh` sets macOS defaults. It ends by asking you to log out and back in.
-5. `run_onchange_after_50-install-git-hooks.sh.tmpl` points this repo's `core.hooksPath` at the tracked `.githooks/`
+5. `run_once_after_40-install-claude-code.sh` runs Claude Code's native installer (latest channel) unless
+   `~/.local/bin/claude` already exists. It is not in a Brewfile because the cask lags releases and does not
+   auto-update.
+6. `run_onchange_after_50-install-git-hooks.sh.tmpl` points this repo's `core.hooksPath` at the tracked `.githooks/`
    directory, so the secret-scanning pre-commit hook is live in the fresh clone.
 
 Two things to do afterwards:
@@ -107,7 +110,7 @@ brew trust --formula chanzuckerberg/tap/aws-oidc
 brew trust --cask    deskflow/tap/deskflow
 ```
 
-Casks from official taps (`ghostty`, `git-credential-manager`, the fonts, `kap`, `claude-code`, `monitorcontrol`) need
+Casks from official taps (`ghostty`, `git-credential-manager`, the fonts, `kap`, `monitorcontrol`) need
 nothing.
 
 Check the result:
