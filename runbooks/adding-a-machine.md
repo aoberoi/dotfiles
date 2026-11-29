@@ -136,7 +136,6 @@ commands needed across the current machine roles are:
 # base layer — every machine, regardless of role
 brew trust --formula eth-p/software/bat-extras-batman
 brew trust --formula anomalyco/tap/opencode
-brew trust --cask 1password/tap/1password-cli
 
 # role = work only
 brew trust --formula chanzuckerberg/tap/argus
@@ -146,7 +145,7 @@ brew trust --formula chanzuckerberg/tap/aws-oidc
 brew trust --cask deskflow/tap/deskflow
 ```
 
-On a `role = personal` machine, run the three base-layer commands and the Deskflow command.
+On a `role = personal` machine, run the two base-layer commands and the Deskflow command.
 `makemkv` is an official cask and needs no trust entry.
 
 **`man` depends on this.** `dot_zshrc` sets `alias man='batman'`, and `batman` comes from

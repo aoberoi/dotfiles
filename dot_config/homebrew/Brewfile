@@ -19,9 +19,15 @@
 # A better Terminal
 cask "ghostty"
 
+# Uninstall Apps cleanly
+cask "appcleaner"
+
 # Prerequisite, but good to just make sure its there
 brew "git"
 brew "git-filter-repo" # extension used for things like removing large files from history
+# GitHub CLI (homebrew/core, so no tap trust needed). Its zsh completion ships in
+# $(brew --prefix)/share/zsh/site-functions — do not generate a copy into ~/.zfunc.
+brew "gh"
 
 # Prefered credential manager on macOS for GitHub
 # NOTE: Re-enabled 2026-08-06. The earlier "installation is failing" note was stale —
@@ -91,14 +97,14 @@ brew "pstree"
 brew "ripgrep"
 
 # 1Password CLI
-# Fully qualified on purpose (D8). An untrusted tap is not *loaded*, so a bare
-# `cask "1password-cli"` cannot be resolved on a machine that has not run
-# `brew trust --cask 1password/tap/1password-cli`; the qualified form installs
-# anyway and only loses its outdatedness check. This one matters more than the
-# rest: private_secrets.zsh.tmpl calls onepasswordRead, so a work machine with no
-# `op` fails the whole apply. Trusted on czimacos6457 on 2026-08-07.
-tap "1Password/tap"
-  cask "1password/tap/1password-cli"
+# From homebrew/cask, NOT 1password/tap. Both ship a `1password-cli` cask that downloads
+# the same vendor binary from cache.agilebits.com; the official one needs no tap trust
+# (D8). Do not reintroduce the tap: a cask installed from one tap does not satisfy a
+# Brewfile entry naming the other, so `brew bundle install` would try to install a second
+# copy over the existing `op` and fail the apply. This entry matters more than most:
+# private_secrets.zsh.tmpl calls onepasswordRead, so a work machine with no `op` fails
+# the whole apply. Switched from the tap on 2026-11-29.
+cask "1password-cli"
 
 # fnm - Fast Node Manager (replacement for nvm)
 brew "fnm"
@@ -120,5 +126,7 @@ brew "swiftly"
 cask "kap"
 
 # AI
-cask "claude-code"
+# Claude Code is deliberately NOT installed via Homebrew: the cask tracks the stable
+# channel (about a week behind) and does not auto-update. The native installer puts it
+# in ~/.local/bin and updates itself. See .chezmoiscripts/run_once_after_40-install-claude-code.sh.
 brew "anomalyco/tap/opencode"

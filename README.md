@@ -67,7 +67,10 @@ Then, in order:
 3. `run_onchange_after_20-install-packages.sh.tmpl` runs `brew bundle install --no-upgrade` over the three Brewfile
    layers: base, then the role overlay, then the machine overlay.
 4. `run_onchange_after_30-macos-defaults.sh` sets macOS defaults. It ends by asking you to log out and back in.
-5. `run_onchange_after_50-install-git-hooks.sh.tmpl` points this repo's `core.hooksPath` at the tracked `.githooks/`
+5. `run_once_after_40-install-claude-code.sh` runs Claude Code's native installer (latest channel) unless
+   `~/.local/bin/claude` already exists. It is not in a Brewfile because the cask lags releases and does not
+   auto-update.
+6. `run_onchange_after_50-install-git-hooks.sh.tmpl` points this repo's `core.hooksPath` at the tracked `.githooks/`
    directory, so the secret-scanning pre-commit hook is live in the fresh clone.
 
 Two things to do afterwards:
@@ -97,7 +100,6 @@ The cost is that every new Mac needs these run by hand:
 # base layer — every machine
 brew trust --formula eth-p/software/bat-extras-batman
 brew trust --formula anomalyco/tap/opencode
-brew trust --cask    1password/tap/1password-cli
 
 # role = work
 brew trust --formula chanzuckerberg/tap/argus
@@ -107,7 +109,7 @@ brew trust --formula chanzuckerberg/tap/aws-oidc
 brew trust --cask    deskflow/tap/deskflow
 ```
 
-Casks from official taps (`ghostty`, `git-credential-manager`, the fonts, `kap`, `claude-code`, `monitorcontrol`) need
+Casks from official taps (`ghostty`, `git-credential-manager`, `1password-cli`, the fonts, `kap`, `monitorcontrol`) need
 nothing.
 
 Check the result:
@@ -123,7 +125,7 @@ entries is trusted:
 
 ```
 Warning: The following taps are not trusted:
-  1password/tap
+  eth-p/software
 ```
 
 So a green-ish `brew doctor` does not mean every entry in the Brewfiles is trusted. `brew trust --json v1` is the
@@ -149,7 +151,7 @@ shorten one to its bare token.
 * **`man`.** `dot_zshrc` sets `alias man='batman'`, and `batman` comes from `eth-p/software/bat-extras-batman`. On a
   machine where that formula has not been trusted, `man` is broken.
 * **The whole `chezmoi apply`.** `private_secrets.zsh.tmpl` calls `onepasswordRead`, so a work machine without a
-  working `op` fails the apply outright — and `op` is `1password-cli`, the cask above.
+  working `op` fails the apply outright — and `op` is the `1password-cli` cask.
 
 ### Leftover taps
 
