@@ -25,6 +25,9 @@ cask "appcleaner"
 # Prerequisite, but good to just make sure its there
 brew "git"
 brew "git-filter-repo" # extension used for things like removing large files from history
+# GitHub CLI (homebrew/core, so no tap trust needed). Its zsh completion ships in
+# $(brew --prefix)/share/zsh/site-functions — do not generate a copy into ~/.zfunc.
+brew "gh"
 
 # Prefered credential manager on macOS for GitHub
 # NOTE: Re-enabled 2026-08-06. The earlier "installation is failing" note was stale —
