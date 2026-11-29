@@ -19,6 +19,9 @@
 # A better Terminal
 cask "ghostty"
 
+# Uninstall Apps cleanly
+cask "appcleaner"
+
 # Prerequisite, but good to just make sure its there
 brew "git"
 brew "git-filter-repo" # extension used for things like removing large files from history
