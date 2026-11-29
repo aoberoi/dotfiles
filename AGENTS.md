@@ -257,8 +257,8 @@ So in a Brewfile, **always write tapped entries fully qualified**:
 
 ```
 brew "eth-p/software/bat-extras-batman"     # resolves untrusted
-cask "1password/tap/1password-cli"          # resolves untrusted
-cask "1password-cli"                        # NEEDS the tap loaded — fails untrusted
+cask "deskflow/tap/deskflow"                # resolves untrusted
+cask "deskflow"                             # NEEDS the tap loaded — fails untrusted
 ```
 
 An unqualified token cannot even be trusted in advance: both `bundle/brew.rb` and
@@ -269,7 +269,8 @@ Every tapped entry in this repo is fully qualified; keep it that way.
 **Trust is per-kind.** `brew trust` takes `--formula`, `--cask`, `--command`, or a bare tap
 name. `--formula` does not cover a cask from the same tap. An already-installed but untrusted
 cask keeps working — its binaries are on disk — so the only symptom is that `brew outdated`
-silently skips it. That is how `1password-cli` sat untrusted here unnoticed.
+silently skips it. That is how `1password-cli` sat untrusted here unnoticed (it has since moved to the
+official `homebrew/cask` cask, which needs no trust).
 
 **Do not use the Brewfile `trusted:` option.** `tap`, `brew` and `cask` entries accept
 `trusted: true`, which writes the trust entry before installing. It would make the warning go
