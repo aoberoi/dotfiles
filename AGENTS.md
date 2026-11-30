@@ -64,6 +64,7 @@ applies) or edit the source file here and `chezmoi apply`.
 ├── CLAUDE.md                              contains only `@AGENTS.md` (ignored by chezmoi)
 ├── README.md                              human-facing docs (ignored by chezmoi)
 ├── runbooks/                              design notes and tool cheatsheets (ignored)
+├── scratch/                               committed working notes and ideas (ignored)
 ├── dot_config/
 │   ├── ghostty/config
 │   ├── git/
@@ -114,7 +115,8 @@ Prefixes compose in a fixed order, e.g. `exact_dot_zfunc`, `private_secrets.zsh.
 
 Entries whose names start with `.` are ignored by chezmoi automatically (`.git/`, `.githooks/`,
 `.vscode/`, `.gitignore`, `.gitleaks.toml`) — they need no `.chezmoiignore` rule. `README.md`,
-`AGENTS.md`, `CLAUDE.md` and `runbooks` **do**, and have them.
+`AGENTS.md`, `CLAUDE.md`, `runbooks` and `scratch` **do**, and have them. Any new repo-only
+file at the top level needs one too, or `chezmoi apply` copies it into `$HOME`.
 
 ---
 

@@ -373,5 +373,7 @@ Deeper notes live in [`runbooks/`](runbooks/) and are not deployed anywhere:
 * [`runbooks/git-notes.md`](runbooks/git-notes.md) — git credential setup.
 * [`runbooks/vim-notes.md`](runbooks/vim-notes.md) — why the vim config is as small as it is.
 
+[`scratch/`](scratch/) holds working notes and ideas that are committed but, like `runbooks/`, never deployed.
+
 Conventions for editing this repo — the source-path naming rules, the `exact_` asymmetry, where generated files may
 and may not live — are in [`AGENTS.md`](AGENTS.md).
