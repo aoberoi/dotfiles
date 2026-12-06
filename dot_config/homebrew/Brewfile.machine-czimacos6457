@@ -13,3 +13,16 @@
 # Brightness/volume control for external displays — specific to this desk setup,
 # not something every work machine needs.
 cask "monitorcontrol"
+
+##
+# Trying these out
+##
+
+# Spaceman — from anomalyco/tap (same tap as opencode in the base layer). Written
+# fully qualified so it installs even while the tap is untrusted (D8). Trust is
+# per-kind: the existing `--formula` trust for opencode does NOT cover this cask, so
+# each machine needs this run by hand for outdatedness checks to work:
+#   brew trust --cask anomalyco/tap/spaceman
+# Trusted on czimacos6457 on 2026-12-06.
+# If it earns its keep, promote it to Brewfile.role-work or the base Brewfile.
+cask "anomalyco/tap/spaceman"
