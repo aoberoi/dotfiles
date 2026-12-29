@@ -37,3 +37,14 @@ scratch
 !.config/homebrew/Brewfile.role-{{ .role }}
 .config/homebrew/Brewfile.machine-*
 !.config/homebrew/Brewfile.machine-{{ .machine }}
+
+# ---------------------------------------------------------------------------
+# OpenLogi settings. The cask is only in Brewfile.machine-iris, so its config
+# follows it. Widen this if the cask is promoted to the role or base layer.
+#
+# The app rewrites config.toml whenever a setting changes in its UI. After
+# changing one, pull it back with: chezmoi re-add ~/.config/openlogi/config.toml
+# ---------------------------------------------------------------------------
+{{ if ne .machine "iris" -}}
+.config/openlogi
+{{ end -}}

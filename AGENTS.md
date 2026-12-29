@@ -75,6 +75,7 @@ applies) or edit the source file here and `chezmoi apply`.
 │   │   ├── Brewfile.role-personal
 │   │   ├── Brewfile.role-work
 │   │   └── Brewfile.machine-czimacos6457
+│   ├── openlogi/private_config.toml       iris only; the app rewrites it, so `re-add` after UI changes
 │   └── zsh/
 │       ├── private_secrets.zsh.tmpl       → ~/.config/zsh/secrets.zsh, 0600, 1Password-backed
 │       └── zsh_plugins.txt                antidote plugin manifest

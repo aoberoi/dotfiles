@@ -30,6 +30,9 @@ cask "orbstack"
 # Port of OpenAI's Whisper model in C/C++
 brew "whisper-cpp"
 
+# Local-first alternative to Logitech Options+ for HID++ mice and keyboards
+cask "openlogi"
+
 # CLI for Entire
 tap "entireio/tap"
   cask "entireio/tap/entire"
