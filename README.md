@@ -107,6 +107,12 @@ brew trust --formula chanzuckerberg/tap/aws-oidc
 
 # role = personal
 brew trust --cask    deskflow/tap/deskflow
+
+# machine = czimacos6457
+brew trust --cask    anomalyco/tap/spaceman   # same tap as opencode, but --formula does not cover it
+
+# machine = iris
+brew trust --cask    entireio/tap/entire
 ```
 
 Casks from official taps (`ghostty`, `git-credential-manager`, `1password-cli`, the fonts, `kap`, `monitorcontrol`) need

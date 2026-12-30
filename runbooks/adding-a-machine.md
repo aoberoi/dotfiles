@@ -143,7 +143,13 @@ brew trust --formula chanzuckerberg/tap/aws-oidc
 
 # role = personal only
 brew trust --cask deskflow/tap/deskflow
+
+# machine layer — only on the named machine
+brew trust --cask anomalyco/tap/spaceman   # czimacos6457
+brew trust --cask entireio/tap/entire      # iris
 ```
+
+A brand-new machine has no machine layer yet, so it needs none of the last group.
 
 On a `role = personal` machine, run the two base-layer commands and the Deskflow command.
 `makemkv` is an official cask and needs no trust entry.
